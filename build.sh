@@ -7,6 +7,8 @@ echo '{"name":"street-legends","version":"1.0.0","private":true}' > package.json
 echo '{"appId":"com.streetlegends.game","appName":"STREET LEGENDS","webDir":"www"}' > capacitor.config.json
 npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 npx cap add android
+cp ~/.android/debug.keystore android/app/fixed.keystore
+echo "android { signingConfigs { debug { storeFile file('fixed.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } } }" >> android/app/build.gradle
 R=android/app/src/main/res
 M=android/app/src/main/AndroidManifest.xml
 sed -i 's|<activity|<activity android:screenOrientation="sensorLandscape"|' $M
